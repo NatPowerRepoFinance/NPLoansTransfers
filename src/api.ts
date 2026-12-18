@@ -4,7 +4,7 @@ import type { CompanyHistoryEntry, UserHistoryEntry } from "@/utils/constants";
 
 const DEV_API_BASE_URL =
   import.meta.env.VITE_DEV_API_BASE_URL ||
-  "https://as-natpower-loans-transfer-be-dev-uksouth-hgg0hpdcdwbab4b6.uksouth-01.azurewebsites.net/loan-and-transfer";
+  "https://as-fin-loanstransferbe-dev.azurewebsites.net/loan-and-transfer";
 
 const PROD_API_BASE_URL =
   import.meta.env.VITE_PROD_API_BASE_URL ||
@@ -13,7 +13,10 @@ const PROD_API_BASE_URL =
 // Both the dev and prod frontend slots are deployed from the same production
 // build, so build mode (import.meta.env.DEV) can't tell them apart at runtime.
 // Detect the environment from the deployed hostname instead.
-const isDevHost = window.location.hostname.includes("loans-transfer-fe-dev");
+const DEV_HOST_MARKERS = ["loans-transfer-fe-dev", "loanstransferfe-dev"];
+const isDevHost = DEV_HOST_MARKERS.some((marker) =>
+  window.location.hostname.includes(marker),
+);
 
 export const API_BASE_URL =
   import.meta.env.DEV || isDevHost ? DEV_API_BASE_URL : PROD_API_BASE_URL;
